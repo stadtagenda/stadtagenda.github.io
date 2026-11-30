@@ -53,6 +53,7 @@ Jede Stadt-Datei nennt ihre Quellen: [Bonn](staedte/bonn.yml), [Antwerpen](staed
 | IMPULSE, Uni Bonn | HTML |
 | CST Uni Bonn | HTML, Datumsangaben aus Fließtext |
 | Flying High Bonn | Gancio-API |
+| bonn.jetzt (freier Kalender für Bonn) | Gancio-API |
 | Harmonie Bonn (Konzerte) | WordPress/Tribe-REST-API |
 | Theater Bonn | CultureBase-JSON |
 | SDS – bundesweite Bildungsreihe | linke-sds.org/mitmachen |

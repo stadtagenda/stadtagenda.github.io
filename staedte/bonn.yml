@@ -94,6 +94,11 @@ quellen:
         tags: [Technik & Gesellschaft, Workshop]
         hinweis: Jeden ersten Sonntag im Monat (laut datenburg.org).
 
+  # Sammelkalender nach den Quellen mit eigenem Programm: die haben Vorrang
+  - name: bonn.jetzt
+    typ: gancio
+    url: https://bonn.jetzt
+
   - name: Telegram
     typ: telegram
     kanaele:

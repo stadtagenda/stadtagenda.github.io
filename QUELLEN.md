@@ -60,7 +60,6 @@ Entwickler-Schnittstelle, die einen Schlüssel verlangt. Masereelfonds (43 Datum
 | Quelle | Was | Termine | GitHub | Aufwand, Hinweise |
 |---|---|---|---|---|
 | [Evangelisches Forum](https://www.evforum-bonn.de/) | Vorträge, Kurse, Kreise | 79 exakt | ? | `wordpress-tribe`; 78 davon fehlen bisher, auch viele Gymnastik- und Seniorentermine |
-| [bonn.jetzt](https://bonn.jetzt/) | freier Kalender | 56 exakt | ? | `gancio`; 27 fehlen bisher (Telegram-Kanal ist schon dabei), teils doppelte Einträge |
 | [Beethoven-Haus](https://www.beethoven.de/de/veranstaltungen) | Konzerte, Führungen | 40 | ? | eigenes Modul |
 | [Junges Theater](https://www.jt-bonn.de/) | Theater | 11 | ? | eigenes Modul |
 | [Bonner Kinemathek](https://www.bonnerkinemathek.de/) | Kino | 11 | ? | eigenes Modul |

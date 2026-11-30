@@ -32,10 +32,11 @@ GitHub Pages. Der Browser lädt nur die fertige `events.json`.
 Die Quellen einer Stadt stehen in [`staedte/<kennung>.yml`](staedte/bonn.yml). Aufbau des Projekts:
 [ARCHITEKTUR.md](ARCHITEKTUR.md).
 
-## Deine Stadt hinzufügen
+## Deine Stadt oder weitere Quellen hinzufügen
 
 Meist reicht eine YAML-Datei mit den Quellen. Die Anleitung steht in **[CONTRIBUTING.md](CONTRIBUTING.md)**.
-Nach dem Übernehmen erscheint die Stadt automatisch auf der Seite.
+Nach dem Übernehmen erscheint die Stadt automatisch auf der Seite. Für eine vorhandene Stadt reicht ein
+[Eintrag in ihrer Stadt-Datei](CONTRIBUTING.md#eine-quelle-zu-einer-vorhandenen-stadt-hinzufügen) oder ein Issue mit dem Link.
 
 ## Quellen
 

@@ -13,6 +13,16 @@ mit ihren Veranstaltungsquellen. Programmieren musst du nur, wenn eine Quelle ke
 3. `npm run pruefen` und jede Quelle mit `--test-source` ausprobieren
 4. `npm test`, dann Pull Request öffnen
 
+## Eine Quelle zu einer vorhandenen Stadt hinzufügen
+
+- **Ohne Programmieren:** [Issue öffnen](https://github.com/stadtagenda/stadtagenda.github.io/issues/new) mit Name und Link der Quelle.
+- **Selbst eintragen:** in `staedte/<kennung>.yml` unter `quellen` einen Eintrag ergänzen, den Typ findest du in [Schritt 3](#3-den-passenden-quellen-typ-finden).
+  Telegram-Kanäle kommen unter `kanaele` der vorhandenen Telegram-Quelle dazu. Dann `npm run pruefen`, die Quelle
+  mit `STADT=<kennung> node server.js --test-source "<Name>"` ausprobieren und einen Pull Request öffnen.
+
+Die Quelle muss öffentlich, ohne Anmeldung und ohne Bot-Sperre abrufbar sein – gesammelt wird auf Rechnern von GitHub.
+Bei mehreren Quellen mit demselben Termin gewinnt die, die weiter oben steht.
+
 ## 1. Einrichten
 
 Du brauchst Git und Node.js ab Version 22.

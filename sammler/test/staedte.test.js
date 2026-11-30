@@ -20,6 +20,7 @@ test('zwei Städte: eigene Ordner, Titel, Quellen und Daten', temp((d) => {
   const lies = (f) => fs.readFileSync(path.join(ziel, f), 'utf8');
   const k = lies('koeln/index.html'), a = lies('aachen/index.html');
   assert.match(k, /<title>Agenda Köln</); assert.match(a, /<title>Öcher Agenda</); assert.match(k, /agenda-mode" content="static"/); assert.match(k, /agenda-kennung" content="koeln"/);
+  assert.match(k, /Fehlt eine Quelle für Köln\?.*issues\/new\?title=Neue%20Quelle%20f%C3%BCr%20K%C3%B6ln.*blob\/main\/staedte\/koeln\.yml/); assert.match(a, /staedte\/aachen\.yml/);
   assert.match(k, /Verein Köln/); assert.doesNotMatch(k, /Aachen|uni-bonn|bonn\.de/); assert.doesNotMatch(a, /Köln/);
   for (const f of ['koeln/index.html', 'koeln/manifest.webmanifest', 'index.html']) assert.doesNotMatch(lies(f), /\{\{/, f);
   assert.equal(JSON.parse(lies('koeln/manifest.webmanifest')).name, 'Agenda Köln');

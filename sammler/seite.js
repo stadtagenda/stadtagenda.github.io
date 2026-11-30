@@ -9,11 +9,17 @@ function quellenListe(stadt) {
     ? `Telegram: ${q.kanaele.map((k) => link(`https://t.me/s/${k.name}`, k.anzeige || k.name)).join(', ')}`
     : link(q.website || q.url, q.anzeige || q.name))).join(' ·\n      ');
 }
+// Hinweis, wie man für diese Stadt weitere Quellen vorschlägt oder selbst einträgt
+const REPO = 'https://github.com/stadtagenda/stadtagenda.github.io';
+function mitmachen(stadt) {
+  const vorschlag = `${REPO}/issues/new?title=${encodeURIComponent(`Neue Quelle für ${stadt.stadt}`)}&body=${encodeURIComponent('Name der Quelle:\nLink zu den Terminen:\n')}`;
+  return `➕ <b>Fehlt eine Quelle für ${esc(stadt.stadt)}?</b> ${link(vorschlag, 'Schlag sie auf GitHub vor')} (Konto nötig) oder trag sie selbst in ${link(`${REPO}/blob/main/staedte/${stadt.kennung}.yml`, `staedte/${stadt.kennung}.yml`)} ein – ${link(`${REPO}/blob/main/CONTRIBUTING.md#eine-quelle-zu-einer-vorhandenen-stadt-hinzufügen`, 'so geht’s')}.`;
+}
 function fuelle(datei, inhalt, stadt, { statisch = false } = {}) {
   if (datei !== 'index.html' && datei !== 'manifest.webmanifest') return inhalt;
   const json = (s) => JSON.stringify(String(s)).slice(1, -1);
   const html = {
-    TITEL: esc(titel(stadt)), STADT: esc(stadt.stadt), QUELLEN: quellenListe(stadt),
+    TITEL: esc(titel(stadt)), STADT: esc(stadt.stadt), QUELLEN: quellenListe(stadt), MITMACHEN: mitmachen(stadt),
     META: [...(statisch ? [['mode', 'static']] : []), ['kennung', stadt.kennung], ['stadt', stadt.stadt], ['titel', titel(stadt)]]
       .map(([n, v]) => `<meta name="agenda-${n}" content="${esc(v)}">`).join('\n  '),
     UEBERSICHT: statisch ? '<p><a href="../">Andere Städte</a></p>' : '',

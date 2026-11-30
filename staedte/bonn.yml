@@ -1,4 +1,5 @@
 # Quellen für Bonn – Format: schema/stadt.schema.json, geprüft mit „npm run pruefen“
+# Weitere Quelle: unten unter „quellen“ eintragen. Typen, Beispiele und Testen: CONTRIBUTING.md
 stadt: Bonn
 titel: Bonner Agenda
 kennung: bonn

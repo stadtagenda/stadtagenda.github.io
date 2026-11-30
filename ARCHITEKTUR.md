@@ -22,12 +22,12 @@ Bisher lief der Abruf im Node-Server (Termux) bzw. in der WebView über `file://
 
 ```
 GitHub Actions (cron, alle 6 h)
-  └─ liest staedte/bonn.yml → ruft Adapter → klassifiziert → führt Dubletten zusammen
-       └─ schreibt _site/bonn/events.json
+  └─ liest staedte/*.yml → ruft Adapter → klassifiziert → führt Dubletten zusammen
+       └─ schreibt _site/<stadt>/events.json
             └─ Deploy auf GitHub Pages
 Browser
-  └─ lädt nur /bonn/events.json (gleiche Origin)
-  └─ Favoriten etc. in localStorage (noch nicht nach Städten getrennt)
+  └─ lädt nur /<stadt>/events.json (gleiche Origin)
+  └─ Favoriten etc. in localStorage, Schlüssel je Stadt: "agenda:<kennung>:…"
 ```
 
 Nebeneffekt: Jede Quelle wird einmal pro Lauf abgefragt statt einmal pro Nutzer – gut für bonn.de,
@@ -56,7 +56,8 @@ Beispiel: [`staedte/bonn.yml`](staedte/bonn.yml). Alle Felder: [`schema/stadt.sc
 
 Quellen-Typen, Sonderfälle und Testen: [CONTRIBUTING.md](CONTRIBUTING.md).
 
-Spezial-Module sind Code und laufen beim Sammeln mit: vor dem Übernehmen eines PRs immer durchlesen.
+Jede Stadt wird in einem eigenen Prozess ohne Zugangsdaten gesammelt; der Job dafür hat nur Leserechte,
+veröffentlicht wird in einem getrennten Job. Trotzdem: Spezial-Module sind Code und laufen beim Sammeln mit: vor dem Übernehmen eines PRs immer durchlesen.
 
 ## Veröffentlichte Daten (`events.json`)
 
@@ -79,6 +80,6 @@ Nur Termine mit höchstens 300 Zeichen Auszug. Volltexte und Telegram-Beiträge 
 ## Offen
 
 1. ✓ Format, Schema, allgemeine Adapter, Sonderfälle je Stadt, Bonn umgestellt
-2. Oberfläche, Browser-Speicher, Service Worker und Build für mehrere Städte
+2. ✓ Oberfläche, Browser-Speicher, Service Worker und Build für mehrere Städte
 3. PR-Prüfung ohne Schreibrechte, Branchschutz (Anleitung für Beiträge: ✓)
 4. Probe mit einer zweiten Stadt (Köln)

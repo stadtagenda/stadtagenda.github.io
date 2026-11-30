@@ -3,8 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Bonner Agenda</title>
-  <meta name="description" content="Veranstaltungen in Bonn – nach deinen Interessen">
+  <title>{{TITEL}}</title>
+  {{META}}
+  <meta name="description" content="Veranstaltungen in {{STADT}} – nach deinen Interessen">
   <meta name="theme-color" content="#1f3a5f" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0f1720" media="(prefers-color-scheme: dark)">
   <link rel="manifest" href="manifest.webmanifest">
@@ -17,7 +18,7 @@
   <header class="top">
     <div class="titlebar">
       <div>
-        <h1>Bonner Agenda <small id="ver" class="ver"></small></h1>
+        <h1>{{TITEL}} <small id="ver" class="ver"></small></h1>
         <p id="stand" class="stand">–</p>
       </div>
       <button id="searchbtn" class="refresh gear" aria-label="Suchen" title="Suchen" aria-expanded="false">
@@ -64,21 +65,12 @@
     <footer class="foot">
       <section class="about">
         <h2>Über die Agenda</h2>
-        <p>Die Agenda sammelt Vorträge, Lesungen, Diskussionen, Konzerte, Theater und offene Treffen aus vielen lokalen Quellen – Stadt, Uni, Kulturorte und Initiativen – und zeigt sie übersichtlich auf einer Seite. Du legst fest, was dich interessiert; gemerkt wird das nur auf deinem Gerät. Ein freies Projekt, der Quellcode liegt auf GitHub – weitere Städte sind in Vorbereitung. <a href="https://github.com/stadtagenda/stadtagenda.github.io" target="_blank" rel="noopener">Quellcode (AGPL-3.0)</a></p>
+        <p>Die Agenda sammelt Vorträge, Lesungen, Diskussionen, Konzerte, Theater und offene Treffen aus vielen lokalen Quellen – Stadt, Uni, Kulturorte und Initiativen – und zeigt sie übersichtlich auf einer Seite. Du legst fest, was dich interessiert; gemerkt wird das nur auf deinem Gerät. Ein freies Projekt, der Quellcode liegt auf GitHub – jede Stadt kann dazukommen. <a href="https://github.com/stadtagenda/stadtagenda.github.io" target="_blank" rel="noopener">Quellcode (AGPL-3.0)</a></p>
         <p class="donate">💚 Gefällt dir die Agenda? Dann unterstütze die <a href="https://datenburg.org/" target="_blank" rel="noopener">Datenburg e.V.</a> – Bonner Hackspace und Chaostreff, gemeinnützig – mit einer <a href="https://www.betterplace.org/de/projects/157862" target="_blank" rel="noopener">Spende über Betterplace</a>.</p>
       </section>
       <p class="foot-local">🔒 <b>Datenschutz:</b> Alles Persönliche – Interessen, Stichwörter, Favoriten – wird ausschließlich lokal in deinem Browser gespeichert und nie an einen Server gesendet. Die Seite lädt nur die öffentliche Terminliste.</p>
-      Quellen: <a href="https://www.bonn.de/bonn-erleben/ausgehen-und-erleben/veranstaltungskalender.php" target="_blank" rel="noopener">Stadt Bonn</a> ·
-      <a href="https://www.uni-bonn.de/de/veranstaltungen" target="_blank" rel="noopener">Uni Bonn</a> ·
-      <a href="https://www.philosophie.uni-bonn.de/startseite-kollektion-veranstaltungen" target="_blank" rel="noopener">Institut für Philosophie</a> ·
-      <a href="https://www.etf.uni-bonn.de/de/fakultaet/systematische-theologie/systematische-theologie-und-ethik/veranstaltungen/veranstaltungen" target="_blank" rel="noopener">Sozialethik</a> ·
-      <a href="https://www.impulse.uni-bonn.de/events" target="_blank" rel="noopener">IMPULSE</a> ·
-      <a href="https://www.cst.uni-bonn.de/en/events" target="_blank" rel="noopener">Center for Science and Thought</a> ·
-      <a href="https://flyinghigh-bonn.org" target="_blank" rel="noopener">Flying High Bonn</a> ·
-      <a href="https://linksgruen-bonn.de/events/" target="_blank" rel="noopener">Links-Grüne Liste</a> ·
-      <a href="https://www.linke-sds.org/mitmachen" target="_blank" rel="noopener">SDS-Bildungsreihe</a> ·
-      <a href="https://datenburg.org" target="_blank" rel="noopener">Datenburg</a> ·
-      Telegram: <a href="https://t.me/s/flying_high" target="_blank" rel="noopener">Flying High</a>, <a href="https://t.me/s/alte_VHS_Bonn" target="_blank" rel="noopener">Alte VHS</a>, <a href="https://t.me/s/bonngegenrechts" target="_blank" rel="noopener">BBgR</a>, <a href="https://t.me/s/bonnjetzt" target="_blank" rel="noopener">Bonn.jetzt</a>
+      <p>Quellen: {{QUELLEN}}</p>
+      {{UEBERSICHT}}
     </footer>
   </main>
   <div id="sheet" class="sheet" hidden><div id="sheet-body" class="sheet-body" role="dialog" aria-modal="true" aria-label="Interessen"></div></div>

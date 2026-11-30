@@ -7,14 +7,15 @@ const fs = require('fs');
 const { execFile } = require('child_process');
 const path = require('path');
 const createCore = require('./core.js');
-const { ladeStadt } = require('./sammler/stadt.js');
+const { ladeStadt, datenOrdner } = require('./sammler/stadt.js');
+const { fuelle } = require('./sammler/seite.js');
 const { quelle, adapter } = require('./sammler/adapter');
 
 const ROOT = __dirname;
 const PUB = path.join(ROOT, 'public');
 const STADT = process.env.STADT || 'bonn';
-const DATA = STADT === 'bonn' ? path.join(ROOT, 'data') : path.join(ROOT, 'data', STADT);
 const config = ladeStadt(STADT);
+const DATA = datenOrdner(STADT);
 fs.mkdirSync(DATA, { recursive: true });
 if (process.env.REFRESH_TIMEOUT_SEC) config.refreshTimeoutSec = Number(process.env.REFRESH_TIMEOUT_SEC);
 const PORT = Number(process.env.PORT || 8787);
@@ -49,8 +50,8 @@ function toIcs(ev) {
   const day = (ts) => new Date(ts).toISOString().slice(0, 10).replace(/-/g, '');
   const fold = (line) => line.match(/.{1,70}/gu).join('\r\n ');
   const lines = [
-    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Bonner Agenda//DE', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'BEGIN:VEVENT',
-    `UID:${ev.id}@bonner-agenda`, `DTSTAMP:${utc(Date.now())}`,
+    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Stadtagenda//DE', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'BEGIN:VEVENT',
+    `UID:${ev.id}@stadtagenda`, `DTSTAMP:${utc(Date.now())}`,
     ...(t.allDay ? [`DTSTART;VALUE=DATE:${day(t.startDay)}`, `DTEND;VALUE=DATE:${day(t.endDay)}`] : [`DTSTART:${utc(t.start)}`, `DTEND:${utc(t.end)}`]),
     `SUMMARY:${esc(ev.title)}`, `LOCATION:${esc(ev.location)}`, `DESCRIPTION:${esc(evDescription(ev))}`, `URL:${ev.url}`,
     // Erinnerung 1 Tag vorher (ganztägig: am Vortag um 9 Uhr)
@@ -93,7 +94,7 @@ const server = http.createServer((req, res) => {
     req.on('end', () => {
       const bins = ['termux-share', '/data/data/com.termux/files/usr/bin/termux-share'];
       const tryBin = (i) => {
-        const child = execFile(bins[i], ['-a', 'send', '-c', 'text/plain', '-t', 'Meine Bonner Termine'], { timeout: 20000 }, (err) => {
+        const child = execFile(bins[i], ['-a', 'send', '-c', 'text/plain', '-t', 'Meine Termine'], { timeout: 20000 }, (err) => {
           if (err && err.code === 'ENOENT' && i + 1 < bins.length) return tryBin(i + 1);
           send(res, 200, { ok: !err });
         });
@@ -146,7 +147,7 @@ const server = http.createServer((req, res) => {
   if (p === '/' || p === '\\') p = '/index.html';
   const file = path.join(PUB, p);
   if (!file.startsWith(PUB) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) return send(res, 404, 'Not found', 'text/plain');
-  send(res, 200, fs.readFileSync(file), MIME[path.extname(file)] || 'application/octet-stream');
+  send(res, 200, fuelle(p.slice(1), fs.readFileSync(file), config), MIME[path.extname(file)] || 'application/octet-stream');
 });
 // ---------- Erinnerungen an Favoriten (Android-Benachrichtigung über Termux:API) ----------
 const NOTIFY_BINS = ['termux-notification', '/data/data/com.termux/files/usr/bin/termux-notification'];
@@ -183,7 +184,7 @@ async function checkReminders() {
 
 const CLI = process.argv.some((a) => ['--refresh-only', '--test-source', '--test-telegram', '--remind-once'].includes(a));
 if (!CLI) {
-  server.listen(PORT, '127.0.0.1', () => console.log(`Bonner Agenda läuft auf http://127.0.0.1:${PORT}`));
+  server.listen(PORT, '127.0.0.1', () => console.log(`${config.titel || `Agenda ${config.stadt}`} läuft auf http://127.0.0.1:${PORT}`));
   setTimeout(checkReminders, 5000);
   setInterval(checkReminders, 10 * 60000);
 }

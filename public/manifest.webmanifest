@@ -1,7 +1,7 @@
 {
-  "name": "Bonner Agenda",
-  "short_name": "Agenda Bonn",
-  "description": "Politische, intellektuelle und sozio-kulturelle Veranstaltungen in Bonn",
+  "name": "{{TITEL}}",
+  "short_name": "Agenda {{STADT}}",
+  "description": "Politische, intellektuelle und sozio-kulturelle Veranstaltungen in {{STADT}}",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

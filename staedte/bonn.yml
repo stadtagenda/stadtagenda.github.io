@@ -1,5 +1,6 @@
 # Quellen für Bonn – Format: schema/stadt.schema.json, geprüft mit „npm run pruefen“
 stadt: Bonn
+titel: Bonner Agenda
 kennung: bonn
 zeitzone: Europe/Berlin
 tage_voraus: 21

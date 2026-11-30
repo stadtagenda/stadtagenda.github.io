@@ -26,7 +26,7 @@ Bonner Hackspace und Chaostreff, gemeinnützig – mit einer
 
 Eine Webseite darf fremde Seiten nicht direkt abrufen (CORS). Deshalb sammelt ein
 [GitHub-Actions-Workflow](.github/workflows/pages.yml) alle 6 Stunden die Termine
-(`node server.js --refresh-only`), baut die Seite (`build-site.sh`) und veröffentlicht sie auf
+aller Städte (`sammler/sammeln.js`), baut die Seite (`sammler/bauen.js`) und veröffentlicht sie auf
 GitHub Pages. Der Browser lädt nur die fertige `events.json`.
 
 Die Quellen einer Stadt stehen in [`staedte/<kennung>.yml`](staedte/bonn.yml). Aufbau des Projekts:
@@ -35,7 +35,7 @@ Die Quellen einer Stadt stehen in [`staedte/<kennung>.yml`](staedte/bonn.yml). A
 ## Deine Stadt hinzufügen
 
 Meist reicht eine YAML-Datei mit den Quellen. Die Anleitung steht in **[CONTRIBUTING.md](CONTRIBUTING.md)**.
-Sammeln und lokales Testen gehen schon, die Veröffentlichung weiterer Städte ist noch in Arbeit.
+Nach dem Übernehmen erscheint die Stadt automatisch auf der Seite.
 
 ## Quellen (Bonn)
 
@@ -65,9 +65,9 @@ Node.js ab Version 22:
 npm ci --ignore-scripts                   # einmalig: yaml, ical.js, ajv
 npm test                                  # Stadt-Dateien prüfen und Tests ausführen
 PORT=8790 node server.js                  # Server mit Live-Abruf unter http://127.0.0.1:8790/
-node server.js --refresh-only             # nur Termine sammeln (nach data/)
+node sammler/sammeln.js                   # Termine aller Städte sammeln (nach data/<stadt>/)
 node server.js --test-source "Uni Bonn"   # einzelne Quelle testen
-sh build-site.sh                          # statische Seite nach _site/ bauen (wie auf GitHub Pages)
+node sammler/bauen.js                     # statische Seite nach _site/ bauen (wie auf GitHub Pages)
 ```
 
 | Pfad | Inhalt |
@@ -79,8 +79,8 @@ sh build-site.sh                          # statische Seite nach _site/ bauen (w
 | `core.js` | Erkennung, Klassifikation, Zusammenführung, Favoriten (läuft in Node und im Browser) |
 | `server.js` | Sammeln per Kommandozeile und lokaler Entwicklungsserver |
 | `public/` | Web-Oberfläche (HTML/CSS/JS, Service Worker, Icons) |
-| `site-index.html` | Städte-Übersicht unter `/` |
-| `build-site.sh` | baut `_site/` für GitHub Pages |
+| `site-index.html` | Vorlage der Städte-Übersicht |
+| `sammler/sammeln.js`, `bauen.js`, `seite.js` | alle Städte sammeln, Seite bauen, Vorlagen füllen |
 | `android/`, `start.sh`, `serve.sh`, `remind.sh`, `setup-reminders.sh` | frühere Android-/Termux-Variante, nicht mehr lauffähig (letzter passender Stand: Commit `7832677`) |
 
 ## Lizenz

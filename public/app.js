@@ -6,13 +6,26 @@ const ICON = { 'Politik & Gesellschaft': '🏛️ ', Philosophie: '🦉 ', 'Tech
   'Comedy & Kabarett': '😂 ', 'Tanz & Party': '🪩 ', 'Märkte & Feste': '🎪 ', 'Führungen & Ausflüge': '🚶 ', 'Familie & Kinder': '🧸 ', 'Sport & Bewegung': '⚽ ', 'Kurse & Workshops': '🛠️ ' };
 const GENRES = ['Klassik', 'Kirchenmusik', 'Chor', 'Pop & Rock', 'Jazz & Blues', 'Folk & Weltmusik', 'Weitere Musik'];
 const DAY = 86400000;
-const APP_VERSION = '2.8'; // wird von android/build-apk.sh als versionName übernommen
+const APP_VERSION = '3.0'; // wird von android/build-apk.sh als versionName übernommen
 const $ = (s) => document.querySelector(s);
 const esc = (s = '') => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
+// Angaben zur Stadt stehen als Meta-Angaben in der Seite (siehe sammler/seite.js)
+const meta = (n) => document.querySelector(`meta[name="agenda-${n}"]`)?.content || '';
+const STADT = meta('stadt'), KENNUNG = meta('kennung') || 'lokal', TITEL = meta('titel') || 'Agenda';
+// Alle Städte liegen auf derselben Adresse und teilen sich den Browser-Speicher: jede Stadt bekommt eigene Schlüssel
+const PREFIX = `agenda:${KENNUNG}:`;
+if (KENNUNG === 'bonn') { // früherer Stand ohne Trennung nach Städten
+  try {
+    for (const k of Object.keys(localStorage).filter((x) => x.startsWith('ba:'))) {
+      if (localStorage.getItem(PREFIX + k.slice(3)) == null) localStorage.setItem(PREFIX + k.slice(3), localStorage.getItem(k));
+      localStorage.removeItem(k);
+    }
+  } catch {}
+}
 const store = {
-  get(k, d) { try { const v = localStorage.getItem('ba:' + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
-  set(k, v) { try { localStorage.setItem('ba:' + k, JSON.stringify(v)); } catch {} },
+  get(k, d) { try { const v = localStorage.getItem(PREFIX + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(PREFIX + k, JSON.stringify(v)); } catch {} },
 };
 const ui = { topics: new Set(store.get('topics', [])), mode: store.get('mode', 'curated'), genres: new Set(store.get('genres', [])), favOnly: store.get('favOnly', false), newOnly: store.get('newOnly', false), q: '' };
 let data = { events: [], posts: [], updated: null };
@@ -26,7 +39,7 @@ const blankProfile = () => ({ v: 2, topics: {}, places: [], sources: [], words: 
 // danach startet die Interessen-Abfrage wie bei einer Neuinstallation
 const CONFIG_V = 3;
 if (store.get('cfg') !== CONFIG_V) {
-  for (const k of ['profile', 'mode', 'topics', 'genres', 'newOnly', 'favOnly']) { try { localStorage.removeItem('ba:' + k); } catch {} }
+  for (const k of ['profile', 'mode', 'topics', 'genres', 'newOnly', 'favOnly']) { try { localStorage.removeItem(PREFIX + k); } catch {} }
   Object.assign(ui, { topics: new Set(), mode: 'curated', genres: new Set(), favOnly: false, newOnly: false });
   store.set('cfg', CONFIG_V);
 }
@@ -194,7 +207,7 @@ function localApi() {
 }
 // Statische Seite (GitHub Pages): Termine kommen als fertige events.json (gesammelt von GitHub Actions),
 // alles Persönliche – Favoriten, Interessen, Filter – liegt nur im localStorage dieses Browsers.
-const STATIC = document.querySelector('meta[name="agenda-mode"]')?.content === 'static';
+const STATIC = meta('mode') === 'static';
 function staticApi() {
   let cur = { updated: null, events: [], posts: [] };
   const env = {
@@ -215,8 +228,8 @@ function staticApi() {
     const day = (ts) => new Date(ts).toISOString().slice(0, 10).replace(/-/g, '');
     const fold = (line) => line.match(/.{1,70}/gu).join('\r\n ');
     return [
-      'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Bonner Agenda//DE', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'BEGIN:VEVENT',
-      `UID:${ev.id}@bonner-agenda`, `DTSTAMP:${utc(Date.now())}`,
+      'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Stadtagenda//DE', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'BEGIN:VEVENT',
+      `UID:${ev.id}@stadtagenda`, `DTSTAMP:${utc(Date.now())}`,
       ...(t.allDay ? [`DTSTART;VALUE=DATE:${day(t.startDay)}`, `DTEND;VALUE=DATE:${day(t.endDay)}`] : [`DTSTART:${utc(t.start)}`, `DTEND:${utc(t.end)}`]),
       `SUMMARY:${e(ev.title)}`, `LOCATION:${e(ev.location)}`, `DESCRIPTION:${e(core.evDescription(ev))}`, `URL:${ev.url}`,
       'BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${e('Morgen: ' + ev.title)}`, t.allDay ? 'TRIGGER:-PT15H' : 'TRIGGER:-P1D', 'END:VALARM',
@@ -488,7 +501,7 @@ function evLines(ev) {
 }
 function favText() {
   const list = Object.values(favs).filter((e) => e.title && searchHit(e)).sort((a, b) => a.start - b.start);
-  const lines = ['★ Meine Bonner Termine', ''];
+  const lines = [`★ Meine Termine – ${STADT}`, ''];
   for (const ev of list) lines.push(...evLines(ev), '');
   return lines.join('\n').trim() + '\n';
 }
@@ -506,7 +519,7 @@ async function shareText(title, text) {
   try { if (await api.share(title, text)) return; } catch {}
   toast(await copyText(text) ? 'Teilen nicht möglich – Text wurde kopiert' : 'Teilen nicht möglich');
 }
-$('#fav-share').addEventListener('click', () => shareText('Meine Bonner Termine', favText()));
+$('#fav-share').addEventListener('click', () => shareText(`Meine Termine – ${STADT}`, favText()));
 // Einzelnen Termin teilen
 document.addEventListener('click', (e) => {
   const b = e.target.closest('button[data-share]'); if (!b) return;
@@ -584,7 +597,7 @@ function wordInput(key, ph) {
 }
 function settingsHtml() {
   const intro = sheet.welcome
-    ? `<h2>Willkommen bei der Bonner Agenda</h2><p class="hint">Was interessiert dich? Markiere Themen mit 👍 – sie erscheinen dann unter „Für mich“. Mit 🚫 verschwinden Themen ganz. Darunter kannst du Stichwörter wählen (Vorschläge zum Antippen). „Alle“ zeigt alles außer dem, was du ausblendest. Du kannst das jederzeit über ⚙ ändern.</p><p class="local-note">🔒 <b>Alles bleibt auf diesem Gerät.</b> Deine Interessen, Stichwörter und Favoriten werden nur lokal in diesem Browser gespeichert – es gibt kein Konto, und nichts davon wird an einen Server geschickt.</p>`
+    ? `<h2>Willkommen bei „${esc(TITEL)}“</h2><p class="hint">Was interessiert dich? Markiere Themen mit 👍 – sie erscheinen dann unter „Für mich“. Mit 🚫 verschwinden Themen ganz. Darunter kannst du Stichwörter wählen (Vorschläge zum Antippen). „Alle“ zeigt alles außer dem, was du ausblendest. Du kannst das jederzeit über ⚙ ändern.</p><p class="local-note">🔒 <b>Alles bleibt auf diesem Gerät.</b> Deine Interessen, Stichwörter und Favoriten werden nur lokal in diesem Browser gespeichert – es gibt kein Konto, und nichts davon wird an einen Server geschickt.</p>`
     : '<h2>Deine Interessen</h2><p class="local-note">🔒 <b>Alles bleibt auf diesem Gerät.</b> Deine Interessen, Stichwörter und Favoriten werden nur lokal in diesem Browser gespeichert – es gibt kein Konto, und nichts davon wird an einen Server geschickt.</p>';
   return intro +
     `<h3>Themen</h3><div class="trows">${TOPICS.map(topicRow).join('')}</div>` +

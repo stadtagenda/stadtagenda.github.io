@@ -3,9 +3,8 @@
 Danke, dass du mitmachen willst! Für eine neue Stadt brauchst du in den meisten Fällen **nur eine YAML-Datei**
 mit ihren Veranstaltungsquellen. Programmieren musst du nur, wenn eine Quelle kein gängiges Format anbietet.
 
-> **Stand:** Sammeln, Prüfen und lokales Testen funktionieren für jede Stadt. Die **Veröffentlichung** weiterer
-> Städte ist noch in Arbeit: Oberfläche und Build sind bisher auf Bonn ausgelegt (siehe [ARCHITEKTUR.md](ARCHITEKTUR.md#offen)).
-> Stadt-Dateien kannst du trotzdem schon einreichen. Fällt dir vorher eine Frage ein, öffne ein Issue.
+> Nach dem Übernehmen deines Pull Requests erscheint die Stadt automatisch unter `https://stadtagenda.github.io/<kennung>/`
+> und in der Übersicht. Der erste Lauf sammelt sie sofort, danach alle 6 Stunden. Bei Fragen öffne gern ein Issue.
 
 ## Kurzfassung
 
@@ -45,6 +44,7 @@ quellen:
 |---|---|---|
 | `stadt` | ja | Name der Stadt |
 | `kennung` | ja | muss dem Dateinamen entsprechen |
+| `titel` | nein | Titel der Seite (Standard: „Agenda Köln“) |
 | `zeitzone` | ja | derzeit nur `Europe/Berlin` |
 | `quellen` | ja | Liste der Quellen, siehe unten |
 | `tage_voraus` | nein | wie weit vorausgeschaut wird, 1–60 (Standard 21) |
@@ -260,7 +260,7 @@ STADT=koeln PORT=8790 node server.js                    # im Browser ansehen: ht
 npm test
 ```
 
-- Titel und Quellenliste der Seite sagen lokal noch „Bonn“, die Termine sind aber die deiner Stadt.
+- `node sammler/bauen.js` baut die fertige Seite aller Städte nach `_site/`.
 - Telegram lässt sich nicht mit `--test-source` abrufen: erst `--refresh-only`, dann `STADT=koeln node server.js --test-telegram`.
 - Unter Windows (PowerShell) setzt du Variablen so: `$env:STADT="koeln"; node server.js --refresh-only`
 

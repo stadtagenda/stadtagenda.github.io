@@ -9,8 +9,6 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: pages
@@ -19,9 +17,15 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 120
+    # hier läuft der Code der Spezial-Module: nur lesende Rechte, veröffentlicht wird im getrennten Job
+    permissions:
+      contents: read
+      pages: read
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -33,20 +37,19 @@ jobs:
           path: data
           key: daten-${{ github.run_id }}
           restore-keys: daten-
-      # Bei einem Push wird mit dem letzten Stand sofort veröffentlicht; gesammelt wird nach Zeitplan oder von Hand
+      # Bei einem Push wird sofort mit dem letzten Stand veröffentlicht; gesammelt werden dann nur Städte ohne Daten
       - name: Termine sammeln
         id: sammeln
-        if: github.event_name != 'push' || steps.stand.outputs.cache-matched-key == ''
-        run: node server.js --refresh-only
+        run: node sammler/sammeln.js ${{ github.event_name == 'push' && '--nur-fehlende' || '' }}
         env:
-          REFRESH_TIMEOUT_SEC: '1200'   # bonn.de wird bewusst langsam abgefragt
+          REFRESH_TIMEOUT_SEC: '1200'   # je Stadt; manche Seiten werden bewusst langsam abgefragt
       - uses: actions/cache/save@v4
-        if: always() && steps.sammeln.outcome != 'skipped'
+        if: always()
         with:
           path: data
           key: daten-${{ github.run_id }}
       - name: Seite bauen
-        run: sh build-site.sh
+        run: node sammler/bauen.js
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
@@ -55,6 +58,9 @@ jobs:
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

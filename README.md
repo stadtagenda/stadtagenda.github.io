@@ -52,7 +52,7 @@ Nach dem Übernehmen erscheint die Stadt automatisch auf der Seite.
 | Theater Bonn | CultureBase-JSON |
 | SDS – bundesweite Bildungsreihe | linke-sds.org/mitmachen |
 | Datenburg (Hackspace) | feste Termine aus `staedte/bonn.yml` |
-| Telegram-Kanäle (Flying High, Alte VHS, Bündnis gegen Rechts, Linkes Zentrum, Bonn.jetzt) | öffentliche Vorschau `t.me/s/<kanal>` |
+| Telegram-Kanäle (Flying High, Alte VHS, Bündnis gegen Rechts, Bonn.jetzt) | öffentliche Vorschau `t.me/s/<kanal>` |
 
 Übernommen werden nur Titel, Zeit, Ort, Link und ein Auszug – für Details führt jeder Termin zur Quelle.
 

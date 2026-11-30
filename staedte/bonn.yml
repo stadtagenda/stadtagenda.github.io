@@ -99,5 +99,4 @@ quellen:
       - { name: flying_high, anzeige: Flying High – Demokanal & Subkultur Bonn, themen: [Links & Alternativ] }
       - { name: alte_VHS_Bonn, anzeige: Alte VHS Bonn, themen: [Links & Alternativ], ort: "Alte VHS, Engeltalstraße 4, Bonn" }
       - { name: bonngegenrechts, anzeige: Bonner Bündnis gegen Rechts, themen: [Links & Alternativ] }
-      - { name: linkeszentrumbonn, anzeige: Linkes Zentrum Bonn, themen: [Links & Alternativ], ort: "Linkes Zentrum, Vorgebirgsstraße 37, Bonn" }
       - { name: bonnjetzt, anzeige: Bonn.jetzt (Veranstaltungen) }

@@ -6,7 +6,7 @@ const ICON = { 'Politik & Gesellschaft': '🏛️ ', Philosophie: '🦉 ', 'Tech
   'Comedy & Kabarett': '😂 ', 'Tanz & Party': '🪩 ', 'Märkte & Feste': '🎪 ', 'Führungen & Ausflüge': '🚶 ', 'Familie & Kinder': '🧸 ', 'Sport & Bewegung': '⚽ ', 'Kurse & Workshops': '🛠️ ' };
 const GENRES = ['Klassik', 'Kirchenmusik', 'Chor', 'Pop & Rock', 'Jazz & Blues', 'Folk & Weltmusik', 'Weitere Musik'];
 const DAY = 86400000;
-const APP_VERSION = '3.0'; // wird von android/build-apk.sh als versionName übernommen
+const APP_VERSION = '3.1'; // wird von android/build-apk.sh als versionName übernommen
 const $ = (s) => document.querySelector(s);
 const esc = (s = '') => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -717,6 +717,22 @@ setTopH(); try { new ResizeObserver(setTopH).observe($('.top')); } catch { addEv
 $('#ver').textContent = `v${APP_VERSION}`;
 if (firstStart) openSheet('settings', null, true);
 load().then(() => { if (STATIC) return; if (!data.updated || Date.now() - data.updated > 12 * 3600000) refresh(); });
-setInterval(() => { $('#stand').textContent = standText(); }, 60000);
+setInterval(() => { $('#stand').textContent = standText(); nachladen(); }, 60000);
+
+// Veröffentlichte Seite: höchstens alle 30 Minuten nachsehen, ob ein neuer Stand da ist – beim Zurückkehren und bei offener Seite.
+// Neu gezeichnet wird nur, wenn sich wirklich etwas geändert hat; offene Einstellungen werden nicht gestört.
+const NACHLADEN = 30 * 60000;
+let geprueft = Date.now();
+async function nachladen() {
+  if (!STATIC || document.hidden || !$('#sheet').hidden || $('#refresh').classList.contains('spin') || Date.now() - geprueft < NACHLADEN) return;
+  geprueft = Date.now();
+  try {
+    const d = await api.events();
+    if (d.updated !== data.updated) { await load(); toast('Neuer Stand geladen'); }
+  } catch { geprueft = Date.now() - NACHLADEN + 5 * 60000; } // nicht erreichbar: in 5 Minuten noch einmal
+}
+document.addEventListener('visibilitychange', nachladen);
+addEventListener('pageshow', (e) => { if (e.persisted) nachladen(); });
+addEventListener('online', () => { geprueft = 0; nachladen(); });
 
 if (!bridge && 'serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});

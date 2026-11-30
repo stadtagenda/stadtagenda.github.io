@@ -2,7 +2,7 @@
 // Alle Städte teilen sich eine Adresse: der Cache-Name enthält den eigenen Pfad, aufgeräumt wird nur der eigene.
 const PFAD = new URL(self.registration.scope).pathname;
 const EIGENE = `agenda:${PFAD}:`;
-const CACHE = `${EIGENE}v35`;
+const CACHE = `${EIGENE}v36`;
 const veraltet = (k) => k !== CACHE && (k.startsWith(EIGENE) || (PFAD.endsWith('/bonn/') && k.startsWith('bonner-agenda-')));
 const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png'];
 

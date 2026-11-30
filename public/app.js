@@ -6,7 +6,7 @@ const ICON = { 'Politik & Gesellschaft': '🏛️ ', Philosophie: '🦉 ', 'Tech
   'Comedy & Kabarett': '😂 ', 'Tanz & Party': '🪩 ', 'Märkte & Feste': '🎪 ', 'Führungen & Ausflüge': '🚶 ', 'Familie & Kinder': '🧸 ', 'Sport & Bewegung': '⚽ ', 'Kurse & Workshops': '🛠️ ' };
 const GENRES = ['Klassik', 'Kirchenmusik', 'Chor', 'Pop & Rock', 'Jazz & Blues', 'Folk & Weltmusik', 'Weitere Musik'];
 const DAY = 86400000;
-const APP_VERSION = '3.1'; // wird von android/build-apk.sh als versionName übernommen
+const APP_VERSION = '3.2'; // wird von android/build-apk.sh als versionName übernommen
 const $ = (s) => document.querySelector(s);
 const esc = (s = '') => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 

@@ -249,6 +249,7 @@ body.sheet-open { overflow: hidden; }
 .local-note { margin: 8px 0 4px; padding: 9px 12px; font-size: .85rem; line-height: 1.4; border-radius: 10px;
   background: var(--yes-soft); border: 1px solid var(--yes); color: var(--ink); }
 .foot-local { margin: 0 auto 10px; max-width: 520px; line-height: 1.5; }
+.static #refresh { display: none; } /* lädt von selbst nach; gesammelt wird nur von GitHub Actions */
 .static .ics { display: none; } /* „In Kalender“ erzeugt die .ics-Datei selbst */
 
 /* Projektbeschreibung und Spendenhinweis im Fußbereich */

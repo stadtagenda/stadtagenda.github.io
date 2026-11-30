@@ -49,12 +49,6 @@ quellen:
     modul: bonn/cst
     url: https://www.cst.uni-bonn.de/en/events
 
-  - name: Links-Grüne Liste
-    typ: wordpress-tribe
-    url: https://linksgruen-bonn.de
-    themen: [Politik & Gesellschaft, Links & Alternativ]
-    tags: [Hochschulgruppe]
-
   - name: SDS-Bildungsreihe
     anzeige: Die Linke.SDS (bundesweit)
     typ: spezial

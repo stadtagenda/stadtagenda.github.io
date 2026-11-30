@@ -50,7 +50,6 @@ Nach dem Übernehmen erscheint die Stadt automatisch auf der Seite.
 | Flying High Bonn | Gancio-API |
 | Harmonie Bonn (Konzerte) | WordPress/Tribe-REST-API |
 | Theater Bonn | CultureBase-JSON |
-| Links-Grüne Liste | WordPress/Tribe-REST-API |
 | SDS – bundesweite Bildungsreihe | linke-sds.org/mitmachen |
 | Datenburg (Hackspace) | feste Termine aus `staedte/bonn.yml` |
 | Telegram-Kanäle (Flying High, Alte VHS, Bündnis gegen Rechts, Linkes Zentrum, Bonn.jetzt) | öffentliche Vorschau `t.me/s/<kanal>` |

@@ -78,7 +78,7 @@ test('Schema lehnt Fehler ab', () => {
   const faelle = { 'falsche Kennung': (s) => { s.kennung = 'koeln'; }, 'unbekanntes Feld': (s) => { s.quellen[0].foo = 1; }, 'unbekannter Typ': (s) => { s.quellen[0].typ = '__proto__'; }, 'http statt https': (s) => { s.quellen[0].url = 'http://a.de'; },
     'IP-Adresse': (s) => { s.quellen[0].url = 'https://169.254.169.254/x'; }, 'Pfad als Modul': (s) => { s.quellen[0].modul = '../stadt/x'; }, 'fehlendes Modul': (s) => { s.quellen[0].modul = 'bonn/gibtsnicht'; }, 'Modul einer anderen Stadt': (s) => { s.quellen[0].modul = 'koeln/theater'; },
     'unbekannte Modul-Option': (s) => { s.quellen[1].optionen.foo = 1; }, 'falscher Options-Typ': (s) => { s.quellen[1].optionen.volltextsuche = 'Text'; },
-    'doppelter Name': (s) => { s.quellen[1].name = s.quellen[0].name; }, 'unbekanntes Thema': (s) => { s.quellen[3].themen = ['Quatsch']; }, 'monatlich ohne Nummer': (s) => { delete s.quellen[11].termine[1].nummer; } };
+    'doppelter Name': (s) => { s.quellen[1].name = s.quellen[0].name; }, 'unbekanntes Thema': (s) => { s.quellen[3].themen = ['Quatsch']; }, 'monatlich ohne Nummer': (s) => { delete s.quellen.find((q) => q.typ === 'wiederkehrend').termine[1].nummer; } };
   for (const [name, f] of Object.entries(faelle)) { const s = ok(); f(s); assert.ok(pruefe('bonn', s).length, name); }
 });
 

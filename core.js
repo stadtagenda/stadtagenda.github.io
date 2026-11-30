@@ -247,8 +247,12 @@ function collapse(list) {
   const groups = new Map();
   for (const ev of list) { const k = ev.url || ev.title; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(ev); }
   const out = [];
-  for (const g of groups.values()) {
-    const isExpo = g.some((e) => (e.tags || []).includes('Ausstellung')) && !g.some((e) => (e.tags || []).some((t) => /Vortrag|Führung|Lesung/.test(t)));
+  const expo = (g) => g.some((e) => (e.tags || []).includes('Ausstellung')) && !g.some((e) => (e.tags || []).some((t) => /Vortrag|Führung|Lesung/.test(t)));
+  // Ein Link kann verschiedene Termine enthalten (Wochenprogramm in einem Beitrag, Seminarreihe auf einer Seite):
+  // zusammengefasst werden dann nur Wiederholungen mit gleichem Titel
+  const nachTitel = (g) => [...g.reduce((m, e) => m.set(e.title, [...(m.get(e.title) || []), e]), new Map()).values()];
+  for (const g of [...groups.values()].flatMap((x) => (expo(x) ? [x] : nachTitel(x)))) {
+    const isExpo = expo(g);
     if ((isExpo || g.length >= 5) && !g.some((e) => (e.tags || []).includes('regelmäßig'))) {
       g.sort((a, b) => a.start - b.start);
       const last = g[g.length - 1];

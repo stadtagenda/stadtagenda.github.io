@@ -419,6 +419,13 @@
         },
         "konzert_kategorien": {
           "$ref": "#/$defs/tags"
+        },
+        "themen_je_kategorie": {
+          "type": "object",
+          "description": "Kategorie der Quelle → Themen der Agenda (ersetzt die Erkennung aus dem Titel)",
+          "maxProperties": 30,
+          "propertyNames": { "minLength": 1, "maxLength": 60 },
+          "additionalProperties": { "$ref": "#/$defs/themen" }
         }
       }
     },

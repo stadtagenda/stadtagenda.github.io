@@ -22,7 +22,15 @@ module.exports = ({ get, decodeEntities, stripTags, berlinParts, berlinToUtc, cl
         desc: stripTags(text).slice(0, 600), image: e.image?.url || '', tags: [...(q.tags || [])],
         soldOut: /ausverkauft|sold.?out/i.test(e.title || ''),
       };
-      if (q.konzert_kategorien) { // Konzerte erkennt die Quelle selbst über ihre Kategorien
+      if (/^(gratis|kostenlos|free|eintritt frei)\b/i.test(String(e.cost || '').trim()) && !ev.tags.includes('Kostenlos')) ev.tags.push('Kostenlos');
+      if (q.themen_je_kategorie) { // für Seiten, deren Titel nicht deutsch sind: Themen aus den Kategorien der Quelle
+        const kat = (e.categories || []).map((c) => decodeEntities(String(c.name)).toLowerCase()), je = Object.entries(q.themen_je_kategorie);
+        const t = new Set([...(q.themen || []), ...je.filter(([k]) => kat.includes(k.toLowerCase())).flatMap(([, v]) => v)]);
+        if (!t.size) classify(ev).forEach((x) => t.add(x)); // Termin ohne bekannte Kategorie
+        const musik = t.delete('Konzerte & Musik');
+        ev.topics = [...t];
+        if (musik) tagMusic(ev, '', q.musikrichtung);
+      } else if (q.konzert_kategorien) { // Konzerte erkennt die Quelle selbst über ihre Kategorien
         const cats = (e.categories || []).map((c) => String(c.name).toLowerCase());
         ev.topics = [...new Set([...classify(ev), ...(q.themen || [])])];
         if (cats.some((c) => q.konzert_kategorien.some((k) => c.includes(k.toLowerCase())))) tagMusic(ev, '', q.musikrichtung);

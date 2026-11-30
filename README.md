@@ -16,7 +16,7 @@ Bonner Hackspace und Chaostreff, gemeinnützig – mit einer
 
 ## Funktionen
 
-- Termine der nächsten 3 Wochen aus über zehn Quellen, Dubletten werden zusammengeführt
+- Termine der nächsten 3 Wochen aus über zehn Quellen je Stadt, Dubletten werden zusammengeführt
 - Themen mit 👍 / – / 🚫 bewerten, Stichwörter immer zeigen oder ausblenden, Orte und Quellen ausblenden
 - „Für mich“ und „Alle“, Suche, Filter „Neu“ (seit < 24 h entdeckt)
 - ⭐ Favoriten, 📅 „In Kalender“ (`.ics`-Datei mit Erinnerung am Vortag), Teilen
@@ -60,6 +60,19 @@ Jede Stadt-Datei nennt ihre Quellen: [Bonn](staedte/bonn.yml), [Antwerpen](staed
 | Telegram-Kanäle (Flying High, Alte VHS, Bündnis gegen Rechts, Bonn.jetzt) | öffentliche Vorschau `t.me/s/<kanal>` |
 
 Übernommen werden nur Titel, Zeit, Ort, Link und ein Auszug – für Details führt jeder Termin zur Quelle.
+
+### Antwerpen
+
+| Quelle | Abruf |
+|---|---|
+| De Roma, deSingel, Koningin Elisabethzaal, Den Hopsack, UCSIA | HTML-Programmlisten |
+| Filmhuis Klappei | WordPress/Tribe-REST-API |
+| inAntwerpen.be (Sammelkalender, unabhängig, nicht die Stadtverwaltung) | iCal, ohne redaktionelle Texte |
+| Royal Antwerp FC, K Beerschot VA | Spielpläne der Vereine, nur Heimspiele |
+| Antwerp Giants | TheSportsDB |
+| Vogeltjesmarkt, Exotische Markt | feste Termine aus `staedte/antwerpen.yml` |
+
+Geprüfte, noch nicht eingebaute Quellen für beide Städte: [QUELLEN.md](QUELLEN.md).
 
 ## Lokal entwickeln
 

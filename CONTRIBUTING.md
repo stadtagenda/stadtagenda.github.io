@@ -22,6 +22,7 @@ mit ihren Veranstaltungsquellen. Programmieren musst du nur, wenn eine Quelle ke
 
 Die Quelle muss öffentlich, ohne Anmeldung und ohne Bot-Sperre abrufbar sein – gesammelt wird auf Rechnern von GitHub.
 Bei mehreren Quellen mit demselben Termin gewinnt die, die weiter oben steht.
+Bereits geprüfte Kandidaten (und was nicht geht) stehen in [QUELLEN.md](QUELLEN.md).
 
 ## 1. Einrichten
 
@@ -113,6 +114,15 @@ Serientermine, Ausnahmen, Absagen und Zeitzonen werden ausgewertet.
   ende: false                             # unbrauchbare Endzeiten weglassen
   konzert_kategorien: [concert, konzert]  # nur diese Kategorien gelten als Konzert
   musikrichtung: Pop & Rock               # falls keine Richtung erkannt wird
+```
+
+Sind die Titel nicht deutsch, ordnest du die Kategorien der Quelle selbst den Themen zu:
+
+```yaml
+- name: Filmhaus
+  typ: wordpress-tribe
+  url: https://www.example.org
+  themen_je_kategorie: { Film: [Kultur & Literatur], Concert: [Konzerte & Musik], Taal: [Kurse & Workshops] }
 ```
 
 ### gancio

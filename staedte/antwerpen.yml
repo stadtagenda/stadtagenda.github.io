@@ -23,6 +23,33 @@ quellen:
     modul: antwerpen/elisabethzaal
     url: https://www.koninginelisabethzaal.be/nl/programma
 
+  - name: Klappei
+    anzeige: Filmhuis Klappei
+    typ: wordpress-tribe
+    url: https://klappei.be
+    themen_je_kategorie:
+      Film: [Kultur & Literatur]
+      Filmvertoning: [Kultur & Literatur]
+      Podium: [Kultur & Literatur]
+      Event: [Kultur & Literatur]
+      Te gast: [Kultur & Literatur]
+      Concert: [Konzerte & Musik]
+      Familie: [Familie & Kinder]
+      Taal: [Kurse & Workshops]
+      Workshop: [Kurse & Workshops]
+      Cafe: [Politik & Gesellschaft]
+
+  - name: UCSIA
+    typ: spezial
+    modul: antwerpen/ucsia
+    url: https://www.ucsia.org/
+
+  - name: Den Hopsack
+    typ: spezial
+    modul: antwerpen/den-hopsack
+    url: https://www.denhopsack.be/content/agenda/alle-activiteiten
+    optionen: { ort: "Den Hopsack, Grote Pieter Potstraat 24, Antwerpen" }
+
   - name: Royal Antwerp FC
     typ: spezial
     modul: antwerpen/fussball
@@ -41,6 +68,14 @@ quellen:
     modul: gemeinsam/thesportsdb
     url: https://antwerpgiants.be/
     optionen: { id: "137365", mannschaft: Antwerp Giants, ort: "Lotto Arena, Schijnpoortweg 119, Deurne" }
+
+  # Sammelkalender zuletzt: Termine mit eigener Quelle haben Vorrang
+  - name: inAntwerpen
+    anzeige: inAntwerpen.be
+    typ: spezial
+    modul: antwerpen/inantwerpen
+    url: https://inantwerpen.be/agenda.ics
+    optionen: { ohne_orte: [De Roma, De Singel, Koningin Elisabethzaal] }
 
   - name: Märkte
     anzeige: Märkte Antwerpen

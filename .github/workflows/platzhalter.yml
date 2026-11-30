@@ -1,0 +1,53 @@
+name: Platzhalter (vorübergehend)
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/platzhalter.yml]
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Seite schreiben
+        run: |
+          mkdir -p _site/bonn
+          cat > _site/index.html <<'HTML'
+          <!doctype html>
+          <html lang="de">
+          <head>
+            <meta charset="utf-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1">
+            <meta http-equiv="refresh" content="60">
+            <meta name="robots" content="noindex">
+            <title>Stadtagenda – gleich geht es los</title>
+            <style>
+              :root { --bg: #f6f4ef; --ink: #1b1d21; --muted: #5d6470; color-scheme: light dark; }
+              @media (prefers-color-scheme: dark) { :root { --bg: #0f1720; --ink: #e8ecf1; --muted: #9aa6b4; } }
+              body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: var(--bg); color: var(--ink); font: 17px/1.5 system-ui, sans-serif; text-align: center; }
+              main { padding: 24px 16px; max-width: 480px; }
+              h1 { margin: 0 0 8px; font: 700 2rem Georgia, "Noto Serif", serif; }
+              p { margin: 0 0 12px; color: var(--muted); }
+            </style>
+          </head>
+          <body>
+            <main>
+              <h1>Stadtagenda</h1>
+              <p>Vorträge, Lesungen, Konzerte, Theater und mehr – gesammelt aus lokalen Quellen.</p>
+              <p>Die Termine werden gerade zum ersten Mal gesammelt. Diese Seite lädt sich von selbst neu.</p>
+            </main>
+          </body>
+          </html>
+          HTML
+          cp _site/index.html _site/bonn/index.html
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4

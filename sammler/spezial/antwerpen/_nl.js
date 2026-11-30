@@ -25,19 +25,16 @@ const FEIN = {
   'Familie & Kinder': /kinder|\bkids\b|family|gezin|familie|peuter|kleuter/i,
 };
 const MONATE = { jan: 1, feb: 2, maa: 3, mrt: 3, apr: 4, mei: 5, jun: 6, jul: 7, aug: 8, sep: 9, okt: 10, nov: 11, dec: 12 };
-// Geschäftstermine, Schulungen, Verkäufe: bekommen kein Thema und stehen damit nur unter „Alle“
-const GESCHAEFTLICH = /networking|netwerk|b2b|webinar|lunch ?& ?learn|industry day|recruit|job ?fair|jobbeurs|vacature|investor|startup|start-up|business|leadership|summit|sample sale|stock sale|opleiding|certificat|\btraining\b|infosessie|info ?session|seminarie|congres|beurs voor|sales|marketing|vastgoed|real estate|crypto|forex|trading|mlm|mindset coach/i;
 
 module.exports = ({ DAY, berlinParts, berlinToUtc, tagMusic }) => {
-  // rubrik: Unterkategorien der Quelle, zählen nur für die feineren Themen
   // fest: Kategorien der Quelle · erlaubt: was per Stichwort dazukommen darf (null = alles) · sonst: wenn nichts passt
-  function themen(ev, { fest = [], erlaubt = null, sonst = [], text = '', rubrik = '' } = {}) {
+  function themen(ev, { fest = [], erlaubt = null, sonst = [], text = '' } = {}) {
     const hay = `${ev.title} ${text}`;
     const kat = new Set(fest);
     for (const [k, re] of Object.entries(KATEGORIEN)) if ((!erlaubt || erlaubt.includes(k)) && re.test(hay)) kat.add(k);
     if (!kat.size) sonst.forEach((k) => kat.add(k));
     ev.topics = [...new Set([...kat].map((k) => ZU_THEMA[k]).filter((t) => t !== ZU_THEMA.Musik))];
-    for (const [t, re] of Object.entries(FEIN)) if (re.test(`${ev.title} ${rubrik}`) && !ev.topics.includes(t)) ev.topics.push(t);
+    for (const [t, re] of Object.entries(FEIN)) if (re.test(ev.title) && !ev.topics.includes(t)) ev.topics.push(t);
     if (kat.has('Musik')) tagMusic(ev);
     return ev;
   }
@@ -54,9 +51,7 @@ module.exports = ({ DAY, berlinParts, berlinToUtc, tagMusic }) => {
     return { start: berlinToUtc(ay, a.mo, a.d), end: t.length > 1 ? berlinToUtc(b.y || (b.mo < a.mo ? ay + 1 : ay), b.mo, b.d, 23, 59) : null };
   }
   const ortszeit = (tag, zeit) => { const [y, mo, d] = tag.split('-').map(Number), [h, mi] = (zeit || '0:0').split(':').map(Number); return berlinToUtc(y, mo, d, h || 0, mi || 0); };
-  const ymd = (ts) => { const p = berlinParts(ts); return `${p.y}-${String(p.mo).padStart(2, '0')}-${String(p.d).padStart(2, '0')}`; };
   const draussen = (ev, win) => (ev.end || ev.start + (ev.allDay ? DAY - 1 : 3 * 3600000)) < win.start || ev.start > win.end;
-  return { themen, jahr, zeitraum, ortszeit, ymd, draussen };
+  return { themen, jahr, zeitraum, ortszeit, draussen };
 };
 module.exports.MONATE = MONATE;
-module.exports.GESCHAEFTLICH = GESCHAEFTLICH;

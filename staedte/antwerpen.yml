@@ -6,7 +6,6 @@ zeitzone: Europe/Brussels
 tage_voraus: 21
 musik_clubs: [Trix, De Roma, Het Bos, Kavka, Ampere, Muziekstudio]
 
-# Reihenfolge = Vorrang bei Dubletten: Veranstalter vor Eventbrite
 quellen:
   - name: De Roma
     typ: spezial
@@ -64,10 +63,3 @@ quellen:
         ort: Theaterplein / Oudevaartplaats, Antwerpen
         tags: [Kostenlos]
         hinweis: Wöchentlicher Samstagsmarkt – Zeiten vor dem Besuch prüfen.
-
-  - name: Eventbrite
-    typ: spezial
-    modul: antwerpen/eventbrite
-    url: https://www.eventbrite.be/d/belgium--antwerpen
-    optionen:
-      seiten: { free--events: 10, all-events: 12, food-and-drink--events: 5, music--events: 4, sports-and-fitness--events: 3, arts--events: 3, science-and-tech--events: 3, community--events: 3, government--events: 2 }

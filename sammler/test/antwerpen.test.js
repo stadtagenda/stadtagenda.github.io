@@ -29,15 +29,6 @@ test('De Roma: Rubriken werden zusammengeführt, Termine nur einmal', async () =
   const e = await lies('De Roma', (u) => (/page=1$/.test(u) && !/spreken|cinema/.test(u) ? k : ''));
   assert.equal(e.length, 1); assert.deepEqual(e[0].topics, ['Konzerte & Musik']); assert.equal(e[0].url, 'https://www.deroma.be/nl/e/1');
 });
-test('Eventbrite: nur Antwerpen, kostenlos, Geschäftliches ohne Thema, hört bei 429 auf', async () => {
-  const ev = (id, name, plz, x = {}) => ({ id, name, url: `https://www.eventbrite.be/e/${id}`, start_date: tag(3).iso, start_time: '19:00', end_date: tag(3).iso, end_time: '22:00', primary_venue: { name: 'Zaal', address: { postal_code: plz, localized_address_display: 'Straat 1, Antwerpen' } }, tags: [], ...x });
-  const liste = [ev('1', 'Wijnproeverij {"x"}', '2000'), ev('2', 'In Mechelen', '2800'), ev('3', 'Startup networking', '2018'), ev('4', 'CoderDojo Wijnegem', '2060'), ev('5', 'Online', '2000', { is_online_event: true })];
-  let n = 0;
-  const e = await lies('Eventbrite', (u) => { if (++n > 1) throw new Error(`HTTP 429 ${u}`); return `<script>window.__SERVER_DATA__ = ${JSON.stringify({ search_data: { events: { results: liste, pagination: { page_count: 5 } } } })};</script>`; }, { seiten: { 'free--events': 3 } });
-  assert.deepEqual(e.map((x) => x.title), ['Wijnproeverij {"x"}', 'Startup networking', 'CoderDojo Wijnegem']); assert.equal(n, 2);
-  assert.ok(e[0].topics.includes('Essen & Trinken') && e[0].tags.includes('Kostenlos')); assert.deepEqual(e[1].topics, []); assert.ok(!e[2].topics.includes('Essen & Trinken'));
-  assert.ok(e.partial && /429/.test(e.note));
-});
 test('Fußball und Basketball: nur Heimspiele', async () => {
   const rafc = (h, a) => `{"date_default":"${tag(6).iso} 18:30:00","league":"Pro League","home":{"name":"${h}"},"away":{"name":"${a}"}}`;
   assert.deepEqual((await lies('Royal Antwerp FC', (rafc('Royal Antwerp FC', 'Genk') + rafc('Genk', 'Royal Antwerp FC')).replace(/"/g, '\\"'))).map((x) => x.title), ['Royal Antwerp FC – Genk (Pro League)']);

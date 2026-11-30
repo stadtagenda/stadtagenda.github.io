@@ -8,7 +8,7 @@ const ICON = { 'Politik & Gesellschaft': '🏛️ ', Philosophie: '🦉 ', 'Tech
   'Comedy & Kabarett': '😂 ', 'Tanz & Party': '🪩 ', 'Märkte & Feste': '🎪 ', 'Führungen & Ausflüge': '🚶 ', 'Familie & Kinder': '🧸 ', 'Sport & Bewegung': '⚽ ', 'Kurse & Workshops': '🛠️ ', 'Essen & Trinken': '🍽️ ' };
 const GENRES = ['Klassik', 'Kirchenmusik', 'Chor', 'Pop & Rock', 'Jazz & Blues', 'Folk & Weltmusik', 'Weitere Musik'];
 const DAY = 86400000;
-const APP_VERSION = '3.4'; // wird von android/build-apk.sh als versionName übernommen
+const APP_VERSION = '3.5'; // wird von android/build-apk.sh als versionName übernommen
 const $ = (s) => document.querySelector(s);
 const esc = (s = '') => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -519,7 +519,8 @@ $('#fav-copy').addEventListener('click', async () => {
 });
 async function shareText(title, text) {
   try { if (await api.share(title, text)) return; } catch {}
-  toast(await copyText(text) ? 'Teilen nicht möglich – Text wurde kopiert' : 'Teilen nicht möglich');
+  await copyText(text); // Text trotzdem in die Zwischenablage legen
+  toast('Teilen nur auf Mobilgeräten möglich');
 }
 $('#fav-share').addEventListener('click', () => shareText(`Meine Termine – ${STADT}`, favText()));
 // Einzelnen Termin teilen

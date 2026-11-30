@@ -21,7 +21,7 @@ Bisher lief der Abruf im Node-Server (Termux) bzw. in der WebView über `file://
 übernimmt das ein zeitgesteuerter Actions-Lauf:
 
 ```
-GitHub Actions (cron, alle 6 h)
+GitHub Actions (cron, einmal täglich)
   └─ liest staedte/*.yml → ruft Adapter → klassifiziert → führt Dubletten zusammen
        └─ schreibt _site/<stadt>/events.json
             └─ Deploy auf GitHub Pages

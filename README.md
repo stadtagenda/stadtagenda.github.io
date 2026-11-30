@@ -25,7 +25,7 @@ Bonner Hackspace und Chaostreff, gemeinnützig – mit einer
 ## So funktioniert es
 
 Eine Webseite darf fremde Seiten nicht direkt abrufen (CORS). Deshalb sammelt ein
-[GitHub-Actions-Workflow](.github/workflows/pages.yml) alle 6 Stunden die Termine
+[GitHub-Actions-Workflow](.github/workflows/pages.yml) einmal täglich (früh morgens) die Termine
 aller Städte (`sammler/sammeln.js`), baut die Seite (`sammler/bauen.js`) und veröffentlicht sie auf
 GitHub Pages. Der Browser lädt nur die fertige `events.json`.
 

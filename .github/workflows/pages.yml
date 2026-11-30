@@ -2,7 +2,7 @@ name: Termine sammeln und veröffentlichen
 
 on:
   schedule:
-    - cron: '23 */6 * * *'   # alle 6 Stunden (UTC)
+    - cron: '23 3 * * *'   # täglich 3:23 Uhr UTC = 4:23 MEZ / 5:23 MESZ
   workflow_dispatch:
   push:
     branches: [main]

@@ -716,7 +716,7 @@ const setTopH = () => document.documentElement.style.setProperty('--top-h', `${$
 setTopH(); try { new ResizeObserver(setTopH).observe($('.top')); } catch { addEventListener('resize', setTopH); }
 $('#ver').textContent = `v${APP_VERSION}`;
 if (firstStart) openSheet('settings', null, true);
-load().then(() => { if (!data.updated || Date.now() - data.updated > 12 * 3600000) refresh(); });
+load().then(() => { if (STATIC) return; if (!data.updated || Date.now() - data.updated > 12 * 3600000) refresh(); });
 setInterval(() => { $('#stand').textContent = standText(); }, 60000);
 
 if (!bridge && 'serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});

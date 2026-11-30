@@ -4,7 +4,7 @@ Danke, dass du mitmachen willst! Für eine neue Stadt brauchst du in den meisten
 mit ihren Veranstaltungsquellen. Programmieren musst du nur, wenn eine Quelle kein gängiges Format anbietet.
 
 > Nach dem Übernehmen deines Pull Requests erscheint die Stadt automatisch unter `https://stadtagenda.github.io/<kennung>/`
-> und in der Übersicht. Der erste Lauf sammelt sie sofort, danach alle 6 Stunden. Bei Fragen öffne gern ein Issue.
+> und in der Übersicht. Der erste Lauf sammelt sie sofort, danach einmal täglich. Bei Fragen öffne gern ein Issue.
 
 ## Kurzfassung
 
@@ -283,7 +283,7 @@ Für Quellen gilt:
 
 - Nur öffentlich zugängliche Seiten, keine Anmeldung und keine Umgehung von Sperren.
 - `robots.txt` und Nutzungsbedingungen beachten. Schnittstellen (`.ics`, API) gehen vor HTML-Auslesen.
-- Sparsam abrufen: alle 6 Stunden ein Lauf, bei Detailseiten Pausen und `speicher` nutzen.
+- Sparsam abrufen: ein Lauf am Tag, bei Detailseiten Pausen und `speicher` nutzen.
 - Keine privaten Termine und keine privaten Kontaktdaten.
 - Die Auswahl soll die Stadt breit abbilden. Wer eine Quelle betreibt und nicht gelistet sein möchte, kann ein Issue öffnen.
 

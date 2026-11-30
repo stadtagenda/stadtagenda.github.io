@@ -1,6 +1,6 @@
 # Agenda – lokale Termine als Web-App
 
-**Bonn:** https://stadtagenda.github.io/bonn/
+**Bonn:** https://stadtagenda.github.io/bonn/ · **Antwerpen:** https://stadtagenda.github.io/antwerpen/
 
 Die Agenda sammelt Vorträge, Lesungen, Diskussionen, Konzerte, Theater und offene Treffen aus vielen
 lokalen Quellen – Stadt, Uni, Kulturorte und Initiativen – und zeigt sie übersichtlich auf einer Seite.
@@ -37,7 +37,11 @@ Die Quellen einer Stadt stehen in [`staedte/<kennung>.yml`](staedte/bonn.yml). A
 Meist reicht eine YAML-Datei mit den Quellen. Die Anleitung steht in **[CONTRIBUTING.md](CONTRIBUTING.md)**.
 Nach dem Übernehmen erscheint die Stadt automatisch auf der Seite.
 
-## Quellen (Bonn)
+## Quellen
+
+Jede Stadt-Datei nennt ihre Quellen: [Bonn](staedte/bonn.yml), [Antwerpen](staedte/antwerpen.yml).
+
+### Bonn
 
 | Quelle | Abruf |
 |---|---|

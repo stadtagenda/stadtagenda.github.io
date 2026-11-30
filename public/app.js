@@ -1,12 +1,14 @@
 'use strict';
 const TOPICS = ['Politik & Gesellschaft', 'Philosophie', 'Technik & Gesellschaft', 'Wissenschaft', 'Vorträge & Diskussionen', 'Kultur & Literatur', 'Schauspiel', 'Konzerte & Musik', 'Spiele', 'Links & Alternativ',
-  'Comedy & Kabarett', 'Tanz & Party', 'Märkte & Feste', 'Führungen & Ausflüge', 'Familie & Kinder', 'Sport & Bewegung', 'Kurse & Workshops'];
+  'Comedy & Kabarett', 'Tanz & Party', 'Märkte & Feste', 'Führungen & Ausflüge', 'Familie & Kinder', 'Sport & Bewegung', 'Kurse & Workshops', 'Essen & Trinken'];
+// Themen, die es nur in manchen Städten gibt: in den Einstellungen nur zeigen, wenn es Termine dazu gibt (oder sie schon gewählt sind)
+const NUR_MIT_TERMINEN = ['Essen & Trinken'];
 const MUSIC = 'Konzerte & Musik';
 const ICON = { 'Politik & Gesellschaft': '🏛️ ', Philosophie: '🦉 ', 'Technik & Gesellschaft': '💻 ', Wissenschaft: '🔬 ', 'Vorträge & Diskussionen': '🎤 ', 'Kultur & Literatur': '📚 ', Schauspiel: '🎭 ', 'Konzerte & Musik': '🎵 ', Spiele: '🎲 ', 'Links & Alternativ': '✊ ',
-  'Comedy & Kabarett': '😂 ', 'Tanz & Party': '🪩 ', 'Märkte & Feste': '🎪 ', 'Führungen & Ausflüge': '🚶 ', 'Familie & Kinder': '🧸 ', 'Sport & Bewegung': '⚽ ', 'Kurse & Workshops': '🛠️ ' };
+  'Comedy & Kabarett': '😂 ', 'Tanz & Party': '🪩 ', 'Märkte & Feste': '🎪 ', 'Führungen & Ausflüge': '🚶 ', 'Familie & Kinder': '🧸 ', 'Sport & Bewegung': '⚽ ', 'Kurse & Workshops': '🛠️ ', 'Essen & Trinken': '🍽️ ' };
 const GENRES = ['Klassik', 'Kirchenmusik', 'Chor', 'Pop & Rock', 'Jazz & Blues', 'Folk & Weltmusik', 'Weitere Musik'];
 const DAY = 86400000;
-const APP_VERSION = '3.2'; // wird von android/build-apk.sh als versionName übernommen
+const APP_VERSION = '3.3'; // wird von android/build-apk.sh als versionName übernommen
 const $ = (s) => document.querySelector(s);
 const esc = (s = '') => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -600,8 +602,8 @@ function settingsHtml() {
     ? `<h2>Willkommen bei „${esc(TITEL)}“</h2><p class="hint">Was interessiert dich? Markiere Themen mit 👍 – sie erscheinen dann unter „Für mich“. Mit 🚫 verschwinden Themen ganz. Darunter kannst du Stichwörter wählen (Vorschläge zum Antippen). „Alle“ zeigt alles außer dem, was du ausblendest. Du kannst das jederzeit über ⚙ ändern.</p><p class="local-note">🔒 <b>Alles bleibt auf diesem Gerät.</b> Deine Interessen, Stichwörter und Favoriten werden nur lokal in diesem Browser gespeichert – es gibt kein Konto, und nichts davon wird an einen Server geschickt.</p>`
     : '<h2>Deine Interessen</h2><p class="local-note">🔒 <b>Alles bleibt auf diesem Gerät.</b> Deine Interessen, Stichwörter und Favoriten werden nur lokal in diesem Browser gespeichert – es gibt kein Konto, und nichts davon wird an einen Server geschickt.</p>';
   return intro +
-    `<h3>Themen</h3><div class="trows">${TOPICS.map(topicRow).join('')}</div>` +
-    listBlock('boost', 'Immer zeigen bei Stichwort', 'Z. B. „Beethoven“, „Rhein“ oder ein Ort – Treffer in Titel, Ort oder Beschreibung landen unter „Für mich“.') + wordInput('boost', 'Stichwort …') + suggestBlock('boost') +
+    `<h3>Themen</h3><div class="trows">${TOPICS.filter((t) => !NUR_MIT_TERMINEN.includes(t) || prof.topics[t] || data.events.some((e) => (e.topics || []).includes(t))).map(topicRow).join('')}</div>` +
+    listBlock('boost', 'Immer zeigen bei Stichwort', 'Z. B. „Jazz“, „Klima“ oder ein Ort – Treffer in Titel, Ort oder Beschreibung landen unter „Für mich“.') + wordInput('boost', 'Stichwort …') + suggestBlock('boost') +
     listBlock('words', 'Nie zeigen bei Stichwort', 'Termine, deren Titel das Wort enthält, werden ausgeblendet – auch unter „Alle“.') + wordInput('words', 'Stichwort …') + suggestBlock('words') +
     (sheet.welcome ? '' :
       listBlock('places', 'Ausgeblendete Orte', 'Keine – Orte lassen sich über ⋯ an einem Termin ausblenden.') +

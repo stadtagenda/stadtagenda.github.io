@@ -1,0 +1,73 @@
+# Quellen für Antwerpen – Format: schema/stadt.schema.json, geprüft mit „npm run pruefen“
+stadt: Antwerpen
+titel: Antwerpen Agenda
+kennung: antwerpen
+zeitzone: Europe/Brussels
+tage_voraus: 21
+musik_clubs: [Trix, De Roma, Het Bos, Kavka, Ampere, Muziekstudio]
+
+# Reihenfolge = Vorrang bei Dubletten: Veranstalter vor Eventbrite
+quellen:
+  - name: De Roma
+    typ: spezial
+    modul: antwerpen/de-roma
+    url: https://www.deroma.be/nl/agenda
+
+  - name: deSingel
+    typ: spezial
+    modul: antwerpen/desingel
+    url: https://desingel.be/nl/programma
+
+  - name: Koningin Elisabethzaal
+    typ: spezial
+    modul: antwerpen/elisabethzaal
+    url: https://www.koninginelisabethzaal.be/nl/programma
+
+  - name: Royal Antwerp FC
+    typ: spezial
+    modul: antwerpen/fussball
+    url: https://www.royalantwerpfc.be/sportief/kalender
+    optionen: { verein: rafc }
+
+  - name: K Beerschot VA
+    typ: spezial
+    modul: antwerpen/fussball
+    url: https://www.beerschot.be/nl/kalender.php?ploeg=0
+    optionen: { verein: beerschot }
+
+  - name: Antwerp Giants
+    anzeige: Antwerp Giants (TheSportsDB)
+    typ: spezial
+    modul: gemeinsam/thesportsdb
+    url: https://antwerpgiants.be/
+    optionen: { id: "137365", mannschaft: Antwerp Giants, ort: "Lotto Arena, Schijnpoortweg 119, Deurne" }
+
+  - name: Märkte
+    anzeige: Märkte Antwerpen
+    typ: wiederkehrend
+    url: https://visit.antwerpen.be/
+    themen: [Märkte & Feste, Essen & Trinken]
+    termine:
+      - titel: Vogeltjesmarkt (Zondagsmarkt) – Markt mit Essensständen
+        regel: woechentlich
+        wochentag: Sonntag
+        zeit: "08:00"
+        bis: "13:00"
+        ort: Theaterplein / Oudevaartplaats, Antwerpen
+        tags: [Kostenlos]
+        hinweis: Wöchentlicher Sonntagsmarkt – Zeiten vor dem Besuch prüfen.
+      - titel: Exotische Markt – Samstagsmarkt mit internationalem Street Food
+        regel: woechentlich
+        wochentag: Samstag
+        zeit: "08:00"
+        bis: "16:00"
+        ort: Theaterplein / Oudevaartplaats, Antwerpen
+        tags: [Kostenlos]
+        hinweis: Wöchentlicher Samstagsmarkt – Zeiten vor dem Besuch prüfen.
+
+  - name: Eventbrite
+    typ: spezial
+    modul: antwerpen/eventbrite
+    url: https://www.eventbrite.be/d/belgium--antwerpen
+    optionen:
+      seiten: { free--events: 10, all-events: 12, food-and-drink--events: 5, music--events: 4, sports-and-fitness--events: 3, arts--events: 3, science-and-tech--events: 3, community--events: 3, government--events: 2 }

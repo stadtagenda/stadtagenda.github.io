@@ -338,7 +338,7 @@ function telegramEvents(posts, win) {
 
 // ---------- Aktualisierung ----------
 const icsCache = env.load('ics-cache', {});
-const ISTHEMA = (t) => !!TOPICS[t] || [TALK, PLAY, GAMES, 'Links & Alternativ'].includes(t);
+const ISTHEMA = (t) => !!TOPICS[t] || [TALK, PLAY, GAMES, 'Links & Alternativ', 'Essen & Trinken'].includes(t);
 // Gemeinsamer Abschluss der allgemeinen Adapter: Themen und Musikrichtung bestimmen
 function einordnen(ev, q) {
   ev.topics = [...new Set([...classify(ev), ...(q.themen || [])])];

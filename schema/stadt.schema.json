@@ -27,7 +27,11 @@
       "description": "Dateiname und Pfad der Seite, z. B. koeln"
     },
     "zeitzone": {
-      "const": "Europe/Berlin"
+      "enum": [
+        "Europe/Berlin",
+        "Europe/Brussels"
+      ],
+      "description": "nur Zonen mit derselben Uhrzeit wie Berlin"
     },
     "tage_voraus": {
       "type": "integer",
@@ -202,7 +206,8 @@
           "Führungen & Ausflüge",
           "Familie & Kinder",
           "Sport & Bewegung",
-          "Kurse & Workshops"
+          "Kurse & Workshops",
+          "Essen & Trinken"
         ]
       }
     },
@@ -574,6 +579,11 @@
               "zeit": {
                 "type": "string",
                 "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+              },
+              "bis": {
+                "type": "string",
+                "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$",
+                "description": "Endzeit am selben Tag"
               },
               "ort": {
                 "type": "string",

@@ -45,7 +45,7 @@ quellen:
 | `stadt` | ja | Name der Stadt |
 | `kennung` | ja | muss dem Dateinamen entsprechen |
 | `titel` | nein | Titel der Seite (Standard: „Agenda Köln“) |
-| `zeitzone` | ja | derzeit nur `Europe/Berlin` |
+| `zeitzone` | ja | `Europe/Berlin` oder `Europe/Brussels` (nur Zonen mit derselben Uhrzeit) |
 | `quellen` | ja | Liste der Quellen, siehe unten |
 | `tage_voraus` | nein | wie weit vorausgeschaut wird, 1–60 (Standard 21) |
 | `musik_clubs` | nein | Spielorte, deren Konzerte ohne erkennbare Richtung als Pop & Rock gelten |
@@ -186,7 +186,7 @@ Themen werden automatisch aus Titel und Beschreibung erkannt. Zusätzlich setzen
 
 Politik & Gesellschaft · Philosophie · Technik & Gesellschaft · Wissenschaft · Vorträge & Diskussionen ·
 Kultur & Literatur · Schauspiel · Konzerte & Musik · Spiele · Links & Alternativ · Comedy & Kabarett · Tanz & Party ·
-Märkte & Feste · Führungen & Ausflüge · Familie & Kinder · Sport & Bewegung · Kurse & Workshops
+Märkte & Feste · Führungen & Ausflüge · Familie & Kinder · Sport & Bewegung · Kurse & Workshops · Essen & Trinken
 
 ## 4. Sonderfälle mit eigenem Code
 

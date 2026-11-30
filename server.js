@@ -191,7 +191,11 @@ if (!CLI) {
 // Einmal-Prüfung, z. B. regelmäßig über termux-job-scheduler: node server.js --remind-once
 if (process.argv.includes('--remind-once')) checkReminders().then(() => process.exit(0));
 
-if (process.argv.includes('--refresh-only')) { refresh().then(() => process.exit(0)); }
+if (process.argv.includes('--refresh-only')) {
+  const f = require('./sammler/fortschritt.js').fortschritt(state);
+  const takt = setInterval(f.zeige, 1000);
+  refresh().then(() => { clearInterval(takt); f.ende(loadJson(EVENTS_FILE, { events: [] }).events.length); process.exit(0); });
+}
 
 // Entwickler-Test: node server.js --test-source "CST Uni Bonn" [tageZurück]
 if (process.argv.includes('--test-source')) {

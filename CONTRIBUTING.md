@@ -19,8 +19,8 @@ mit ihren Veranstaltungsquellen. Programmieren musst du nur, wenn eine Quelle ke
 Du brauchst Git und Node.js ab Version 22.
 
 ```sh
-git clone https://github.com/<dein-name>/agenda.git
-cd agenda
+git clone https://github.com/<dein-name>/stadtagenda.github.io.git
+cd stadtagenda.github.io
 npm ci --ignore-scripts
 npm test
 ```

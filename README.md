@@ -1,6 +1,6 @@
 # Agenda – lokale Termine als Web-App
 
-**Bonn:** https://ceddie.github.io/agenda/bonn/
+**Bonn:** https://stadtagenda.github.io/bonn/
 
 Die Agenda sammelt Vorträge, Lesungen, Diskussionen, Konzerte, Theater und offene Treffen aus vielen
 lokalen Quellen – Stadt, Uni, Kulturorte und Initiativen – und zeigt sie übersichtlich auf einer Seite.
@@ -79,7 +79,7 @@ sh build-site.sh                          # statische Seite nach _site/ bauen (w
 | `core.js` | Erkennung, Klassifikation, Zusammenführung, Favoriten (läuft in Node und im Browser) |
 | `server.js` | Sammeln per Kommandozeile und lokaler Entwicklungsserver |
 | `public/` | Web-Oberfläche (HTML/CSS/JS, Service Worker, Icons) |
-| `site-index.html` | Städte-Übersicht unter `/agenda/` |
+| `site-index.html` | Städte-Übersicht unter `/` |
 | `build-site.sh` | baut `_site/` für GitHub Pages |
 | `android/`, `start.sh`, `serve.sh`, `remind.sh`, `setup-reminders.sh` | frühere Android-/Termux-Variante, nicht mehr lauffähig (letzter passender Stand: Commit `7832677`) |
 

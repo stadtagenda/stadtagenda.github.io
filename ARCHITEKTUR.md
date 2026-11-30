@@ -7,8 +7,8 @@ weitere Städte kommen per Pull Request mit einer einzigen Datei dazu.
 
 | Thema | Entscheidung |
 |---|---|
-| Hosting | GitHub Pages, privater Account, keine eigene Domain |
-| Adresse | `https://ceddie.github.io/agenda/<stadt>/` (Bonn: `/agenda/bonn/`) – Städte als Pfade, ein Repo `agenda` |
+| Hosting | GitHub Pages, Organisation `stadtagenda`, keine eigene Domain |
+| Adresse | `https://stadtagenda.github.io/<stadt>/` (Bonn: `/bonn/`) – Städte als Pfade, ein Repo `stadtagenda.github.io` |
 | Plattform | nur Web-App (PWA); Android-App und Termux-Betrieb entfallen |
 | Nutzerdaten | ausschließlich lokal im Browser (Favoriten, Filter, Gesehen-Status) – kein Konto, kein Tracking, kein eigener Server |
 | Termindaten | öffentlich, werden von GitHub Actions gesammelt und als statisches JSON veröffentlicht |
@@ -26,7 +26,7 @@ GitHub Actions (cron, alle 6 h)
        └─ schreibt _site/bonn/events.json
             └─ Deploy auf GitHub Pages
 Browser
-  └─ lädt nur /agenda/bonn/events.json (gleiche Origin)
+  └─ lädt nur /bonn/events.json (gleiche Origin)
   └─ Favoriten etc. in localStorage (noch nicht nach Städten getrennt)
 ```
 

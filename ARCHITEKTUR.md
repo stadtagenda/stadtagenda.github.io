@@ -47,8 +47,9 @@ core.js                        Erkennung, Klassifikation, Zusammenführung, Favo
 public/                        Oberfläche
 ```
 
-Der Sammel-Stand (`data/`) liegt im Actions-Cache und wird nicht committet. Offen: GitHub schaltet
-zeitgesteuerte Workflows nach 60 Tagen ohne Repo-Aktivität ab.
+Der Sammel-Stand (`data/`) liegt im Actions-Cache und wird nicht committet. GitHub schaltet
+zeitgesteuerte Workflows nach 60 Tagen ohne Repo-Aktivität ab; `wach.yml` committet deshalb zweimal im Monat
+ein Lebenszeichen. Beim Einrichten eines Branchschutzes muss dieser Workflow weiter pushen dürfen.
 
 ## Format einer Stadt-Datei
 
